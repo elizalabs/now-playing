@@ -1,6 +1,6 @@
 [package]
 name = "now-playing"
-version = "2.1.0"
+version = "0.0.0-git"
 authors = ["elizalabs", "Dukk <acedaksh07@gmail.com>", "es183923"]
 edition = "2021"
 description = "A cli to get information and control media on Windows."
