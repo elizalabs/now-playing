@@ -4,6 +4,8 @@ on:
     branches: main
 permissions:
   contents: write
+env:
+  CARGO_TERM_COLOR: always
 jobs:
   tag-and-release:
     runs-on: windows-latest
