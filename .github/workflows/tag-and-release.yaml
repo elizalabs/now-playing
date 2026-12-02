@@ -19,6 +19,13 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set Cargo.toml version
+        env:
+          RELEASE_TAG: ${{ steps.tag_version.outputs.new_tag }}
+        run: |
+          (Get-Content Cargo.toml).Replace('0.0.0-git', "$env:RELEASE_TAG" -replace("^v", "")) | Set-Content Cargo.toml
+          (Get-Content Cargo.lock).Replace('0.0.0-git', "$env:RELEASE_TAG" -replace("^v", "")) | Set-Content Cargo.lock
+
       - name: build
         run: cargo build --release --verbose
 
