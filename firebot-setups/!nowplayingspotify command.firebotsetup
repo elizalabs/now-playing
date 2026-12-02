@@ -1,0 +1,117 @@
+{
+  "name": "!nowplayingspotify command",
+  "description": "!nowplayingspotify (alias: !song) command that gets currently playing media in Spotify using now-playing.exe",
+  "version": 1,
+  "author": "elizalater",
+  "components": {
+    "commands": [
+      {
+        "active": true,
+        "simple": false,
+        "sendCooldownMessage": true,
+        "cooldownMessage": "This command is still on cooldown for: {timeLeft}",
+        "cooldown": {},
+        "effects": {
+          "id": "d3288f94-a17b-4889-b626-cdb4a803a9da",
+          "list": [
+            {
+              "id": "f238edfd-607a-4819-9da8-1f681da2f43c",
+              "type": "firebot:run-program",
+              "active": true,
+              "hideWindow": false,
+              "runDetached": false,
+              "waitForFinish": true,
+              "programPath": "$overlayResourcesPath[now-playing.exe]",
+              "percentWeight": null,
+              "outputNames": {
+                "programResponse": "nowPlayingResponse"
+              },
+              "programArgs": "--player spotify"
+            },
+            {
+              "id": "9be4f9d4-235e-46f8-8f78-06f0eb7d0c2c",
+              "type": "firebot:switch-statement",
+              "active": true,
+              "cases": [
+                {
+                  "type": "compare",
+                  "effectList": {
+                    "id": "62823e95-f82f-4a84-bf8a-abd4af82b93d",
+                    "list": [
+                      {
+                        "id": "0e757b21-3c28-4c09-abd7-32ea93f1ec96",
+                        "type": "firebot:chat-feed-alert",
+                        "active": true,
+                        "icon": "fad fa-exclamation-circle",
+                        "message": "No response from now-playing.exe - did you put it in %APPDATA%\\Firebot\\v5\\overlay-resources ?",
+                        "percentWeight": null
+                      }
+                    ],
+                    "runMode": "all"
+                  }
+                }
+              ],
+              "defaultCase": {
+                "effectList": {
+                  "id": "f324df54-93da-4176-a742-fe20ad2a15ed",
+                  "list": [
+                    {
+                      "id": "5816e21c-6560-4a1f-977f-798b975d2d1c",
+                      "type": "firebot:chat",
+                      "active": true,
+                      "chatter": "Bot",
+                      "message": "Currently playing: $effectOutput[nowPlayingResponse]",
+                      "percentWeight": null
+                    }
+                  ],
+                  "runMode": "all"
+                }
+              },
+              "value": "$effectOutput[nowPlayingResponse]",
+              "percentWeight": null
+            }
+          ],
+          "runMode": "all"
+        },
+        "restrictionData": {
+          "restrictions": [],
+          "mode": "all",
+          "sendFailMessage": true
+        },
+        "aliases": [
+          "!song"
+        ],
+        "sortTags": [],
+        "treatQuotedTextAsSingleArg": false,
+        "allowTriggerBySharedChat": "inherit",
+        "sendCooldownMessageAsReply": true,
+        "trigger": "!nowplayingspotify",
+        "id": "35d35fd4-74f6-4cc8-9184-0de5d0b10bcc",
+        "createdBy": "elizalater",
+        "createdAt": "2026-02-22T00:36:11.555-05:00",
+        "count": 25,
+        "type": "custom",
+        "lastEditBy": "elizalater",
+        "lastEditAt": "2026-12-02T00:41:34.380-05:00",
+        "description": "using now-playing.exe"
+      }
+    ],
+    "counters": [],
+    "currencies": [],
+    "effectQueues": [],
+    "events": [],
+    "eventGroups": [],
+    "hotkeys": [],
+    "presetEffectLists": [],
+    "timers": [],
+    "scheduledTasks": [],
+    "variableMacros": [],
+    "viewerRoles": [],
+    "viewerRankLadders": [],
+    "quickActions": [],
+    "overlayWidgetConfigs": [],
+    "globalValues": []
+  },
+  "requireCurrency": false,
+  "importQuestions": []
+}
