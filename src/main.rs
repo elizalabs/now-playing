@@ -55,6 +55,7 @@ enum Commands {
 #[tokio::main]
 async fn main() -> Result<(), ()> {
     // set a custom panic handler so we can print clean error messages
+    // FIXME: instead of letting the program panic, handle errors and print error messages
     panic::set_hook(Box::new(|info| {
         if let Some(s) = info.payload_as_str() {
             println!("Error: {s}");
