@@ -55,8 +55,8 @@ jobs:
           prerelease: ${{ steps.tag_version.outputs.prerelease == 'true' }}
           artifacts: >
             target/release/now-playing.exe,
-            firebot-setups/!nowplaying\ command.firebotsetup,
-            firebot-setups/!nowplayingmediaplayer\ command.firebotsetup,
-            firebot-setups/!nowplayingspotify\ command.firebotsetup,
-            firebot-setups/!nowplayingtidal\ command.firebotsetup
+            firebot-setups/!nowplaying command.firebotsetup,
+            firebot-setups/!nowplayingmediaplayer command.firebotsetup,
+            firebot-setups/!nowplayingspotify command.firebotsetup,
+            firebot-setups/!nowplayingtidal command.firebotsetup
           artifactErrorsFailBuild: true
