@@ -1,0 +1,117 @@
+{
+  "name": "!nowplaying command",
+  "description": "!nowplaying (alias: !song) command that gets currently playing media using now-playing.exe",
+  "version": 1,
+  "author": "elizalater",
+  "components": {
+    "commands": [
+      {
+        "active": true,
+        "simple": false,
+        "sendCooldownMessage": true,
+        "cooldownMessage": "This command is still on cooldown for: {timeLeft}",
+        "cooldown": {},
+        "effects": {
+          "id": "a2014ea3-d5b3-487b-b233-9852d5f51a5d",
+          "list": [
+            {
+              "id": "21908f2a-e9f5-4694-a414-1851168796d0",
+              "type": "firebot:run-program",
+              "active": true,
+              "hideWindow": false,
+              "runDetached": false,
+              "waitForFinish": true,
+              "programPath": "$overlayResourcesPath[now-playing.exe]",
+              "percentWeight": null,
+              "outputNames": {
+                "programResponse": "nowPlayingResponse"
+              },
+              "programArgs": ""
+            },
+            {
+              "id": "3e9990d6-77e8-42ae-8fee-b338d8884f99",
+              "type": "firebot:switch-statement",
+              "active": true,
+              "cases": [
+                {
+                  "type": "compare",
+                  "effectList": {
+                    "id": "879b8b83-14ea-4815-bcca-bf846423c4bc",
+                    "list": [
+                      {
+                        "id": "8239d534-f5f6-4c33-95fc-421d98aba507",
+                        "type": "firebot:chat-feed-alert",
+                        "active": true,
+                        "icon": "fad fa-exclamation-circle",
+                        "message": "No response from now-playing.exe - did you put it in %APPDATA%\\Firebot\\v5\\overlay-resources ?",
+                        "percentWeight": null
+                      }
+                    ],
+                    "runMode": "all"
+                  }
+                }
+              ],
+              "defaultCase": {
+                "effectList": {
+                  "id": "955f8d8f-a301-49d7-98eb-774abea148b4",
+                  "list": [
+                    {
+                      "id": "6bf2fdeb-3084-4bf2-9098-de1b47de8278",
+                      "type": "firebot:chat",
+                      "active": true,
+                      "chatter": "Bot",
+                      "message": "Currently playing: $effectOutput[nowPlayingResponse]",
+                      "percentWeight": null
+                    }
+                  ],
+                  "runMode": "all"
+                }
+              },
+              "value": "$effectOutput[nowPlayingResponse]",
+              "percentWeight": null
+            }
+          ],
+          "runMode": "all"
+        },
+        "restrictionData": {
+          "restrictions": [],
+          "mode": "all",
+          "sendFailMessage": true
+        },
+        "aliases": [
+          "!song"
+        ],
+        "sortTags": [],
+        "treatQuotedTextAsSingleArg": false,
+        "allowTriggerBySharedChat": "inherit",
+        "sendCooldownMessageAsReply": true,
+        "trigger": "!nowplaying",
+        "id": "e22a90b0-aa1c-4a91-92b7-89691cc0686b",
+        "createdBy": "elizalater",
+        "createdAt": "2026-02-22T00:36:11.555-05:00",
+        "count": 22,
+        "type": "custom",
+        "lastEditBy": "elizalater",
+        "lastEditAt": "2026-12-02T00:41:51.717-05:00",
+        "description": "using now-playing.exe"
+      }
+    ],
+    "counters": [],
+    "currencies": [],
+    "effectQueues": [],
+    "events": [],
+    "eventGroups": [],
+    "hotkeys": [],
+    "presetEffectLists": [],
+    "timers": [],
+    "scheduledTasks": [],
+    "variableMacros": [],
+    "viewerRoles": [],
+    "viewerRankLadders": [],
+    "quickActions": [],
+    "overlayWidgetConfigs": [],
+    "globalValues": []
+  },
+  "requireCurrency": false,
+  "importQuestions": []
+}
