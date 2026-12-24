@@ -27,3 +27,5 @@ Options:
   -h, --help             Print help information
   -V, --version          Print version information
 ```
+
+## [Usage with Firebot](/FIREBOT_INSTRUCTIONS.md)
