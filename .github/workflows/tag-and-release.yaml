@@ -31,6 +31,16 @@ jobs:
       - name: build
         run: cargo build --release --verbose
 
+      - name: load instructions
+        id: load_instructions
+        env:
+          RELEASE_TAG: ${{ steps.tag_version.outputs.new_tag }}
+        run: |
+          $instructions = (Get-Content FIREBOT_INSTRUCTIONS.md).Replace("releases/latest/download", "releases/download/$Env:RELEASE_TAG")
+          echo "instructions<<EOF" >> "$Env:GITHUB_OUTPUT"
+          $instructions >> "$Env:GITHUB_OUTPUT"
+          echo EOF >> "$Env:GITHUB_OUTPUT"
+
       - name: Create a GitHub release
         id: release_tag
         if: steps.tag_version.outputs.new_tag != ''
@@ -38,7 +48,15 @@ jobs:
         with:
           tag: ${{ steps.tag_version.outputs.new_tag }}
           name: Release ${{ steps.tag_version.outputs.new_tag }}
-          body: ${{ steps.tag_version.outputs.changelog }}
+          body: |
+            ${{ steps.load_instructions.outputs.instructions }}
+
+            ${{ steps.tag_version.outputs.changelog }}
           prerelease: ${{ steps.tag_version.outputs.prerelease == 'true' }}
-          artifacts: "target/release/now-playing.exe"
+          artifacts: >
+            target/release/now-playing.exe,
+            firebot-setups/!nowplaying\ command.firebotsetup,
+            firebot-setups/!nowplayingmediaplayer\ command.firebotsetup,
+            firebot-setups/!nowplayingspotify\ command.firebotsetup,
+            firebot-setups/!nowplayingtidal\ command.firebotsetup
           artifactErrorsFailBuild: true
